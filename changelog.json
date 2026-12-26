@@ -1,0 +1,775 @@
+{
+  "10.9.10": {
+    "date": "2026-12-17",
+    "changes": [
+      "fix(buttons): restore styling for injected gallery buttons and tooltips after the nhentai Svelte CSS update"
+    ]
+  },
+  "10.9.9": {
+    "date": "2026-09-15",
+    "changes": [
+      "fix(bookmarks): restore page bookmark buttons in nhentai v2 header-row layouts and recover them after Svelte hydration",
+      "fix(search): preserve search queries in Bookmarked Pages labels when no cached manga IDs are available",
+      "fix(search): restore the month filter after Svelte replaces the listing content during hydration"
+    ]
+  },
+  "10.9.8": {
+    "date": "2026-09-14",
+    "changes": [
+      "change(settings): Favorite Tags quick-search is disabled by default for first-time users and upgrades"
+    ]
+  },
+  "10.9.7": {
+    "date": "2026-09-14",
+    "changes": [
+      "feat(settings): add a toggle to disable Favorite Tags quick-search buttons"
+    ]
+  },
+  "10.9.6": {
+    "date": "2026-09-14",
+    "changes": [
+      "fix(explore): persist rate-limit cooldowns and distinguish empty pages/network failures from HTTP rate limits",
+      "fix(explore): abort stale SPA runs and deduplicate appended galleries after navigation or re-render",
+      "fix(bookmarks): preserve cover URLs during sync and make bookmark rendering idempotent",
+      "fix(tags): rebuild favorite-tag quick-search buttons without duplicating them on SPA updates",
+      "fix(sync): declare SYNC key classification sets before OnlineDataSync so manual sync and autosync no longer throw 'Cannot access SYNC_LOCAL_ONLY_KEYS before initialization'"
+    ]
+  },
+  "10.9.5": {
+    "date": "2026-08-12",
+    "changes": [
+      "feat(explore): manual Explore more button with page progress so you can load new galleries on demand",
+      "fix(explore): stop auto-fetching on every ignore/blacklist/read — only auto-run on page load or navigation",
+      "fix(explore): 5-minute cooldown after rate-limit/empty-page stops so Explore New does not keep hammering nhentai"
+    ]
+  },
+  "10.9.4": {
+    "date": "2026-08-08",
+    "changes": [
+      "fix(share): Worker errors now always return CORS headers so share failures show a real message instead of a browser CORS mask",
+      "fix(sync): public uploads write only your UUID to Cloudflare KV (was rewriting every public user and burning the free daily KV put limit)",
+      "fix(worker): surface KV daily write-limit errors as HTTP 429 with a clear explanation"
+    ]
+  },
+  "10.9.3": {
+    "date": "2026-08-01",
+    "changes": [
+      "feat(worker): public /sync now stores each UUID in Cloudflare KV (same KV namespace as inbox) — no more JSONStorage 64KB bin cap",
+      "feat(worker): one-time migrate of the legacy public JSONStorage bin into KV on first sync read after deploy",
+      "fix(sync): detect JSONStorage 64KB upload limit and show a clear error instead of a raw 400",
+      "fix(sync): block private JSONStorage uploads that already exceed 64KB before sending (private-only path)"
+    ]
+  },
+  "10.9.2": {
+    "date": "2026-08-01",
+    "changes": [
+      "feat(sync): autosync now downloads/merges then uploads so app and userscript stay bidirectional",
+      "feat(sync): uploads always field-merge with the existing cloud blob so the other client’s keys are not wiped",
+      "feat(sync): sync blacklistTagsList and warningTagsList alongside favoriteTagsList",
+      "feat(sync): download merges inbox, bookmarks, tag lists, and gallery ID lists instead of overwriting",
+      "feat(inbox): normalize share timestamps (ms vs seconds) and dedupe by id+fromUUID",
+      "feat(inbox): autosync also drains the Worker inbox so app shares arrive without waiting for the inbox poller"
+    ]
+  },
+  "10.9.1": {
+    "date": "2026-07-24",
+    "changes": [
+      "fix(mark-as-read): stop hanging on Manga Loader justRead placeholder metadata — fetch metadata ourselves after a short wait and always mark as read",
+      "fix(mark-as-read): watch same-tab justRead writes so finishing a manga with Manga Loader marks it without requiring a full reload",
+      "fix(read-manga): render the page immediately from cache instead of blocking on rate-limited API calls — missing titles/covers now fill in progressively in the background",
+      "fix(api): real 30s backoff after a 429 response so the script stops hammering the gallery API"
+    ]
+  },
+  "10.9.0": {
+    "date": "2026-07-24",
+    "changes": [
+      "feat(ignore): split Ignore from Blacklist — Ignore is soft dismiss (seen/don't care), Blacklist is hard block for extreme content",
+      "feat(ignore): manage Ignored and Blacklisted manga as separate lists in settings",
+      "feat(explore): Explore New Content auto-fills listing pages by fetching subsequent pages and skipping ignored, blacklisted, and optionally read galleries",
+      "feat(read): optional Hide Read Galleries setting to fully remove read manga from browse grids"
+    ]
+  },
+  "10.8.10": {
+    "date": "2026-06-26",
+    "changes": [
+      "fix(ui): scope profile button removal selector to 'nav a[href^=\"/users/\"]' to prevent stripping commenter avatars and usernames from comment sections"
+    ]
+  },
+  "10.8.9": {
+    "date": "2026-06-16",
+    "changes": [
+      "fix(sync): initialize syncSystem before settings page handlers to prevent 'Cannot access syncSystem before initialization' on cloud download"
+    ]
+  },
+  "10.8.8": {
+    "date": "2026-06-03",
+    "changes": [
+      "fix(bookmarks): restore coverImageUrl in auto-repair logic for bookmarked mangas on gallery details page load"
+    ]
+  },
+  "10.8.7": {
+    "date": "2026-06-02",
+    "changes": [
+      "feat(sync): optional Merge on sync setting — combine local and cloud data on upload/download instead of overwriting",
+      "feat(sync): union-merge bookmarks, favorites, read/hidden galleries, tag lists, inbox, and pending favorite queues when merge is enabled",
+      "feat(sync): upload merges with existing cloud snapshot per user UUID; download merges using blob timestamps for settings conflicts",
+      "feat(sync): warn when merged upload payload is near the jsonstorage size limit"
+    ]
+  },
+  "10.8.6": {
+    "date": "2026-05-27",
+    "changes": [
+      "fix(ui): recover English-only filter + bookmark page buttons after nhentai v2/Svelte DOM recycle",
+      "fix(ui): re-apply bookmark nav links and title bookmark-link after re-render"
+    ]
+  },
+  "10.8.5": {
+    "date": "2026-05-24",
+    "changes": [
+      "fix(find-alt): restore Find Alt Manga (thumbnail) buttons after Svelte DOM recycle via nhpApplyAllCore",
+      "fix(find-alt): broaden listing-page detection so search/tag grids get Find Alt Versions controls on v2",
+      "fix(ui): stack tag warning badges (blacklist, NTR/warning, favorite) vertically above the Find Alt thumbnail button",
+      "fix(ui): remove broken setInterval that forced all badges to the same bottom position",
+      "new(ui): add settings search bar to settings page"
+    ]
+  },
+  "10.8.4": {
+    "date": "2026-05-21",
+    "changes": [
+      "feat(tags): offline tag ID catalog on GitHub (tag_catalog/*.json); TagCatalogManager resolves blacklist/warning/favorite from repo before any API calls",
+      "fix(tags): large tag lists no longer trigger hundreds of per-tag API lookups on first load (reduces 429 rate limits)",
+      "feat(tags): API fallback only for tags missing from the catalog; GM tagEntryIdCache still stores per-user hits"
+    ]
+  },
+  "10.8.3": {
+    "date": "2026-05-21",
+    "changes": [
+      "feat(ui): re-enable Show Page Numbers on gallery thumbnails using bulk v2 API cache (no per-gallery requests)",
+      "refactor(ui): remove legacy per-thumbnail page count fetcher; nhpApplyAllCore applies badges after listing API cache fills",
+      "feat(tags): resolve blacklist/warning/favorite tag names to nhentai IDs once, then match listing tag_ids from bulk v2 API cache",
+      "fix(tags): tag warning badges work on Svelte listing pages without per-gallery requests",
+      "fix(tags): auto-hide blacklist uses tag_ids from gallery cache when available",
+      "fix(tags): persist tagEntryIdCache in GM storage; resolve each tag name to ID only once (skip API on reload when cache is complete)",
+      "fix(tags): incremental resolve for new/changed list entries only; 350ms delay and exponential backoff on 429",
+      "fix(tags): on 404 as tag type, try artist/group/character/parody/language/category; namespaced entries (e.g. artist:name) only try that type",
+      "fix(tags): persist tagEntryIdCache immediately after each resolve; store resolved type (artist/group/…) so refresh skips API when ID is cached"
+    ]
+  },
+  "10.8.2": {
+    "date": "2026-05-21",
+    "changes": [
+      "feat(ui): add universal nhpKeepRemoved engine for persistent DOM removal when the site re-injects elements",
+      "fix(ui): Remove Buttons (Twitter, Info, Profile, Logout) now stay removed after nav reorder and Svelte hydration",
+      "refactor(ui): migrate built-in 404 error page and custom-page error image/container removal to nhpKeepRemoved"
+    ]
+  },
+  "10.8.1": {
+    "date": "2026-05-16",
+    "changes": [
+      "fix(bookmarks): capture manga title and tags immediately when bookmarking to prevent 'Unknown Title' issues",
+      "fix(bookmarks): enhance auto-repair logic for missing metadata using Nhentai V2 API and Cache",
+      "fix(search): resolve broken tag search on the bookmarks page by using modern inlined tag data source"
+    ]
+  },
+  "10.8.0": {
+    "date": "2026-04-21",
+    "changes": [
+      "fix(ui): inject custom fallback dark theme to restore broken navigation styles on non-supported pages (e.g., Settings, Bookmarks)",
+      "fix(ui): extract and inject nhentai's Svelte CSS bundles to ensure buttons, nav, and layouts render correctly on custom routes",
+      "fix(ui): resolve horizontal scrolling issue on mobile by properly constraining nav layout and using border-box sizing",
+      "fix(ui): match nhentai's native mobile nav layout and prevent the logo from shifting off-screen on smaller devices",
+      "fix(v2-compat): explicitly remove empty Svelte #app container and 404 text on custom routes to prevent layout interference",
+      "chore(version): bump userscript version to 10.7.2"
+    ]
+  },
+  "10.7.1": {
+    "date": "2026-04-21",
+    "changes": [
+      "fix(perf): disable Show Page Numbers feature and UI due to rate limiting issues",
+      "fix(perf): disable eager background fetching of bookmark metadata (titles, covers, tags)",
+      "fix(perf): force disable aggressive background bookmark processing and sync tasks",
+      "fix(perf): modify metadata fetching to use cache only to avoid network requests",
+      "fix(perf): disable background sync timers to prevent background network spikes",
+      "chore(version): bump userscript version to 10.7.1"
+    ]
+  },
+  "10.7.0": {
+    "date": "2026-04-01",
+    "changes": [
+      "fix(v2-compat): scope gallery-grid CSS to script-only pages to stop breaking nhentai v2 search/listing layout",
+      "fix(v2-compat): update flag URLs from imgur GIFs to nhentai.net SVGs (gb, jp, cn, kr, es)",
+      "fix(v2-compat): skip script flag injection when nhentai v2 provides native lang-* flags",
+      "fix(v2-compat): harden button injection against v2 delayed hydration with extended burst timings",
+      "fix(v2-compat): re-apply offline favorite button visual state after v2 hydration",
+      "fix(v2-compat): protect page number display and find-alt-version buttons from v2 hydration removal",
+      "fix(v2-compat): override nhentai v2 white background and blur on Read Manga, Quick Nut, and Offline Favorites pages",
+      "fix(v2-compat): auto-remove error-container on settings and custom pages",
+      "fix(nav): fix Read Manga page not clearing when navigating away",
+      "fix(v2-compat): recover flip button after v2 hydration removes related-container content",
+      "fix(ui): fix mark-as-read button not shifting down when page numbers are enabled",
+      "chore(version): bump userscript version to 10.7.0"
+    ]
+  },
+  "10.6.5": {
+    "date": "2026-03-29",
+    "changes": [
+      "chore(version): bump userscript version to 10.6.5",
+      "fix(script): fixed more things due to the new nhetai update to their website"
+    ]
+  },
+  "10.6.4": {
+    "date": "2026-03-29",
+    "changes": [
+      "fix(nav): restore Continue Reading when nhentai removes it from header menu, including both /continue_reading/ and /continue-reading/ route variants",
+      "fix(settings): show Continue Reading in Tab Arrangement when Manga Loader signal is active",
+      "fix(nav): restore Quick Nut on custom pages through shared header recovery pipeline",
+      "fix(nav): prevent excessive header rewrite loops by only reordering tabs when links were actually added",
+      "feat(inter-script): add Manga Loader heartbeat signal (nhml_continueReading_lastSeen) with TTL to avoid stale Continue Reading restoration when loader is no longer active",
+      "chore(version): bump userscript version to 10.6.4"
+    ]
+  },
+  "10.6.3": {
+    "date": "2026-03-26",
+    "changes": [
+      "fix(sync): stop clearing app pending favorite queues immediately after upload",
+      "feat(sync): add processedFavorites/processedUnfavorites confirmation flow so app clears pending queues only after userscript confirms processing",
+      "feat(sync): sync pending queue timestamp metadata (toFavoriteAddedAt/toUnfavoriteAddedAt) across app and userscript",
+      "feat(userscript): auto-prune pending favorite/unfavorite queue entries older than 30 days and mark them as processed",
+      "chore(version): bump userscript version to 10.6.3"
+    ]
+  },
+  "10.6.2": {
+    "date": "2026-03-20",
+    "changes": [
+      "feat(share): allow sending by UUID even when recipient is not found in public cloud via explicit Send Anyway confirmation",
+      "feat(worker): retain share inbox messages for 30 days in KV before automatic expiration",
+      "feat(inbox): prune locally stored inbox messages older than 30 days and normalize sourceStore metadata",
+      "chore(version): bump userscript version to 10.6.2"
+    ]
+  },
+  "10.6.1": {
+    "date": "2026-03-20",
+    "changes": [
+      "fix(sync): normalize gallery ID types across app and userscript boundaries so favorites and read markers imported from app display correctly in userscript UI",
+      "fix(sync): preserve and sync pending favorite queues (toFavorite/toUnfavorite) in userscript collectSyncData to avoid dropping app-origin actions on re-upload",
+      "fix(mark-as-read): normalize readGalleries at load/save and read checks to keep mixed legacy number/string IDs working",
+      "chore(version): bump userscript version to 10.6.1"
+    ]
+  },
+  "10.6.0": {
+    "date": "2026-03-20",
+    "changes": [
+      "feat(share): add cross-bin gallery sharing between public and private storage users",
+      "feat(share): enable users to share galleries from public sync to private bin users and vice versa",
+      "feat(share): implement universal gallery sharing regardless of storage backend (public/private)",
+      "fix(share): ensure shared galleries are properly transferred across different sync systems",
+      "chore(version): bump userscript version to 10.6.0"
+    ]
+  },
+  "10.5.10": {
+    "date": "2026-03-18",
+    "changes": [
+      "fix(sync): merge toFavorite and toUnfavorite from jsonstorage to prevent data loss of pending favorites when offline",
+      "chore(version): bump userscript version to 10.5.10"
+    ]
+  },
+  "10.5.9": {
+    "date": "2026-03-18",
+    "changes": [
+      "fix(sync): notify user when receiving 404 error meaning their data may be too large to store and sync properly",
+      "fix(sync): handle 404 errors from JSONStorage API and display user-friendly notification about data size limits",
+      "chore(version): bump userscript version to 10.5.9"
+    ]
+  },
+  "10.5.6": {
+    "date": "2026-03-17",
+    "changes": [
+      "feat(settings): add Session Tokens panel to Account settings showing cf_clearance and sessionid cookie status",
+      "feat(settings): clicking a token value copies the full value to clipboard",
+      "chore(version): bump userscript version to 10.5.6"
+    ]
+  },
+  "10.5.5": {
+    "date": "2026-02-18",
+    "changes": [
+      "feat(cache): improve caching and data management",
+      "chore(version): bump userscript version to 10.5.5"
+    ]
+  },
+  "10.5.4": {
+    "date": "2026-01-29",
+    "changes": [
+      "fix(inbox): update auto-remove behavior to trigger when gallery is marked as read instead of when opened",
+      "chore(version): bump userscript version to 10.5.4"
+    ]
+  },
+  "10.5.3": {
+    "date": "2026-01-27",
+    "changes": [
+      "fix(find-alt): use title before pipe separator for searches",
+      "chore(version): bump userscript version to 10.5.3"
+    ]
+  },
+  "10.5.2": {
+    "date": "2026-01-26",
+    "changes": [
+      "feat(share): prevent duplicate sharing of the same gallery to the same user",
+      "feat(inbox): add setting to automatically remove inbox items after opening",
+      "chore(version): bump userscript version to 10.5.2"
+    ]
+  },
+  "10.5.1": {
+    "date": "2026-01-13",
+    "changes": [
+      "feat(filter): improve popular sort filter with dynamic updates",
+      "- Refactor month filter to use a cleaner array-based approach",
+      "- Add active state tracking for sort options",
+      "- Implement automatic reinjection on navigation changes",
+      "- Add mutation observer to handle dynamic content changes"
+    ]
+  },
+  "10.5.0": {
+    "date": "2026-01-07",
+    "changes": [
+      "feat(favorites): add unfavorite functionality and improve state management",
+      "Implement unfavorite feature with API support and offline handling",
+      "Refactor favorite state management to track offline, pending and synced states",
+      "Update UI to properly reflect current favorite status",
+      "Add support for processing pending unfavorites when logged in",
+      "chore(version): bump userscript version to 10.5.0"
+    ]
+  },
+  "10.4.1": {
+    "date": "2026-01-01",
+    "changes": [
+      "fix(bookmarks): resolve issue where Random button was missing from Bookmarks page tabs",
+      "chore(version): bump userscript version to 10.4.1"
+    ]
+  },
+  "10.4.0": {
+    "date": "2026-01-01",
+    "changes": [
+      "feat(bookmarks): complete overhaul of Bookmarks page with tabbed interface",
+      "feat(bookmarks): split Bookmarked Pages and Manga into separate tabs",
+      "feat(bookmarks): independent search functionality for pages and manga tags",
+      "feat(ui): modern scrollable lists and improved styling for bookmark items",
+      "chore(version): bump userscript version to 10.4.0"
+    ]
+  },
+  "10.3.6": {
+    "date": "2025-12-30",
+    "changes": [
+      "feat(search): add smart tag no results fallback and error image removal",
+      "Implement fallback modal when smart tag search returns no results",
+      "Add functionality to remove error images on custom pages",
+      "Bump version to 10.3.6"
+    ]
+  },
+  "10.3.5": {
+    "date": "2025-12-20",
+    "changes": [
+      "feat(settings): persist active tab selection between sessions",
+      "feat(settings): persist active tab selection between sessions",
+      "Add logic to remember and restore the last active settings tab when switching between classic and modern modes. The selected tab is now saved using GM.setValue and restored on subsequent visits."
+    ]
+  },
+  "10.3.4": {
+    "date": "2025-12-19",
+    "changes": [
+      "fix(sync): migrated public sync to new secure storage via worker proxy",
+      "feat(update): added server-controlled forced update mechanism",
+      "chore(version): bump userscript version to 10.3.4"
+    ]
+  },
+  "10.3.3": {
+    "date": "2025-12-18",
+    "changes": [
+      "fix(sync): prevent data corruption where other users' data becomes null during sync",
+      "fix(sync): handle decompression failures gracefully by preserving original data",
+      "chore(version): bump userscript version to 10.3.3"
+    ]
+  },
+  "10.3.2": {
+    "date": "2025-12-17",
+    "changes": [
+      "fix(settings): ensure Online Data Sync section shows on mobile",
+      "fix(ui): add always-visible Online Data Sync header toggle",
+      "chore(version): bump userscript version to 10.3.2"
+    ]
+  },
+  "10.3.1": {
+    "date": "2025-12-16",
+    "changes": [
+      "feat(sync): use gzip+Base64 compression with LZString fallback",
+      "fix(sync): add public sync safety checks to prevent user wipes",
+      "chore(version): bump userscript version to 10.3.1"
+    ]
+  },
+  "10.3.0": {
+    "date": "2025-12-13",
+    "changes": [
+      "feat(ui): complete overhaul of Settings page with modern, tabbed interface",
+      "feat(ui): add sidebar navigation and categorized settings tabs",
+      "feat(settings): add 'Classic Layout' toggle to revert to single-page view",
+      "feat(storage): improve Storage Explorer with collapsible header and edit popup",
+      "feat(ui): responsive design for settings on mobile devices",
+      "refactor(css): implement CSS variables for consistent theming",
+      "chore(version): bump userscript version to 10.3.0"
+    ]
+  },
+  "10.2.1": {
+    "date": "2025-11-24",
+    "changes": [
+      "fix(quick-nut): respect refresh mode; stop per-visit rebuild when cached filtered list is below target",
+      "fix(quick-nut): only rebuild when schedule elapses or cache is empty",
+      "chore(version): bump userscript version to 10.2.1"
+    ]
+  },
+  "10.2.0": {
+    "date": "2025-11-19",
+    "changes": [
+      "feat: add quick nut page for aggregating favorite galleries",
+      "Implement new Quick Nut page that aggregates galleries from favorites",
+      "Add settings for English-only, skip read, and refresh modes",
+      "Include thumbnail caching and seen gallery tracking",
+      "Update version to 10.2.0"
+    ]
+  },
+  "10.1.4": {
+    "date": "2025-11-19",
+    "changes": [
+      "fix(tooltips): fallback to readGalleriesCache for missing tags in bookmarks",
+      "feat(tooltips): include cached tags in gallery caption tooltips",
+      "chore(version): bump userscript version to 10.1.4"
+    ]
+  },
+  "10.1.3": {
+    "date": "2025-11-18",
+    "changes": [
+      "feat(inbox): add confirmation popup before deleting individual messages",
+      "chore(version): bump userscript version to 10.1.3"
+    ]
+  },
+  "10.1.2": {
+    "date": "2025-11-16",
+    "changes": [
+      "feat(inbox): add confirmation popup before deleting individual messages",
+      "chore(version): bump userscript version to 10.1.2"
+    ]
+  },
+  "10.1.1": {
+    "date": "2025-11-10",
+    "changes": [
+      "feat(inbox): add confirmation popup before clearing all messages",
+      "ui(inbox): improve feedback for destructive actions",
+      "chore(version): bump userscript version to 10.1.1"
+    ]
+  },
+  "10.1.0": {
+    "date": "2025-11-09",
+    "changes": [
+      "feat(share): enforce exactly 5-character alphanumeric UUIDs in Share UI",
+      "feat(share): verify recipient existence in JSONStorage public cloud before sending",
+      "feat(worker): enforce 5-character alphanumeric UUIDs on /send and /inbox, uppercase normalization",
+      "chore(version): bump userscript version to 10.1.0"
+    ]
+  },
+  "10.0.0": {
+    "date": "2025-11-08",
+    "changes": [
+      "🆕 MAJOR: Share System — gallery sharing and cloud inbox",
+      "feat(share-button): add Share button on gallery pages to send shares",
+      "feat(inbox): add Inbox with polling in minutes and message list",
+      "feat(sync): include share/inbox settings and messages in cloud sync",
+      "refactor(inbox): move Inbox under Online Data Sync and gate polls",
+      "chore(version): bump userscript version to 10.0.0"
+    ]
+  },
+  "9.9.0": {
+    "date": "2025-10-30",
+    "changes": [
+      "feat(blacklist-galleries): add Blacklisting galleries which hides them from user view",
+      "feat(ui): relocate Tag Management reset button inside Manage Tags modal",
+      "feat(ui): move Must Add Tags, Smart Tags, and Show Non-English controls into Tag Management section",
+      "feat(ui): center page management header text for improved visual alignment",
+      "refactor(settings): consolidate tag-related settings under unified Tag Management section",
+      "chore(version): bump userscript version to 9.9.0"
+    ]
+  },
+  "9.8.0": {
+    "date": "2025-10-26",
+    "changes": [
+      "feat(find-alt): bypass Smart Tags in Find Alt button by navigating directly to search URL",
+      "refactor(settings): rename toggle labels to remove leading 'Enable' across settings UI",
+      "refactor(settings): update NFM popup label to 'Offline Favoriting'",
+      "feat(read-manga): add Show More button to load additional items on Read Manga page",
+      "docs(readme): align documentation with new toggle names and phrasing",
+      "chore(version): bump userscript version to 9.8.0"
+    ]
+  },
+  "9.7.4": {
+    "date": "2025-10-25",
+    "changes": [
+      "feat(mark-as-read): defer marking when placeholder metadata present",
+      "feat(mark-as-read): poll justRead every 2 seconds until metadata is fetched",
+      "feat(ui): show info notification while fetching metadata for read marking",
+      "chore(version): bump userscript version to 9.7.4"
+    ]
+  },
+  "9.7.3": {
+    "date": "2025-10-24",
+    "changes": [
+      "fix(smart-tags): only format as advanced when taxonomy or language matches",
+      "fix(tokenizer): preserve original tokens when not matched by taxonomy",
+      "feat(title-guard): skip single-word auto-formatting for likely titles (>=5 words or Japanese particles like ga/de/no/ni/wa)",
+      "chore(version): bump userscript version to 9.7.3"
+    ]
+  },
+  "9.7.2.1": {
+    "date": "2025-10-24",
+    "changes": [
+      "fix(search): prevent spaces and empty tokens becoming advanced tags",
+      "fix(must-add): skip empty namespace values to avoid tag:\"\"",
+      "chore(version): bump userscript version to 9.7.2.1"
+    ]
+  },
+  "9.7.2": {
+    "date": "2025-10-24",
+    "changes": [
+      "perf(mobile): disable taxonomy prefetch and preload on mobile devices",
+      "feat(taxonomy): async on-demand lookups for smart tags on mobile",
+      "perf(taxonomy): short-lived mobile cache (60s TTL) to reduce repeated downloads",
+      "fix(smart-tags): replace direct artist checks with async helper",
+      "chore(version): bump userscript version to 9.7.2"
+    ]
+  },
+  "9.7.1": {
+    "date": "2025-10-24",
+    "changes": [
+      "fix(perf): stop storing taxonomy in GM storage",
+      "feat(taxonomy): use GitHub raw taxonomy directly",
+      "cleanup(taxonomy): purge old cached taxonomy keys on upgrade",
+      "fix(ui): ambiguity prompt modal styled to match dark theme",
+      "chore(version): bump userscript version to 9.7.1"
+    ]
+  },
+  "9.7.0": {
+    "date": "2025-10-24",
+    "changes": [
+      "feat(search): add Smart Tag auto-parameter for tag and language input",
+      "Automatically wraps plain tag or language text in advanced search syntax (e.g., tag:\"...\" and language:\"...\") when enabled.",
+      "feat(settings): add toggle to enable Smart Tag behavior",
+      "feat(taxonomy): load Smart Tag taxonomy from GitHub raw URL",
+      "perf(taxonomy): cache compressed byType payload locally for faster startup",
+      "fix(taxonomy): avoid JSONStorage size limits by switching to GitHub-hosted JSON",
+      "chore(version): bump userscript version to 9.7.0"
+    ]
+  },
+  "9.6.2": {
+    "date": "2025-10-19",
+    "changes": [
+      "fix(related-manga): Prevent infinite loading when no bookmarks and 'Replace Related Manga' is enabled.",
+      "feat(related-manga): Update text to 'More Like This (There were no Bookmarks that match this manga)' when no matching bookmarks are found."
+    ]
+  },
+  "9.6.1": {
+    "date": "2025-10-16",
+    "changes": [
+      "fix(sync): Preserve original version number for other users' data during compression."
+    ]
+  },
+  "9.6.0": {
+    "date": "2025-10-16",
+    "changes": [
+      "feat(sync): Implement data compression for sync data to reduce storage size and improve performance.",
+      "feat(sync): Ensure backward compatibility for sync data, allowing older uncompressed data to be processed correctly.",
+      "feat(sync): Maintain multi-user data separation and compression for individual users within the sync system.",
+      "feat(sync): Expanded syncable keys to include all user preferences and data for comprehensive synchronization."
+    ]
+  },
+  "9.5.1": {
+    "date": "2025-10-14",
+    "changes": [
+      "fix(random-hentai): Implement retry mechanism with exponential backoff for 429 (Too Many Requests) errors, waiting 5s then 10s before retrying."
+    ]
+  },
+  "9.5.0": {
+    "date": "2025-10-14",
+    "changes": [
+      "feat(random-hentai): Add support for multiple languages in random search preferences, allowing comma-separated language inputs."
+    ]
+  },
+  "9.4.2": {
+    "date": "2025-09-27",
+    "changes": [
+      "fix(bookmarks): fix multiple bookmark removal in bookmark page",
+      "Fixed an issue where only the first bookmark could be removed properly, and subsequent removals would reappear after refresh"
+    ]
+  },
+  "9.4.1": {
+    "date": "2025-07-26",
+    "changes": [
+      "fix(read-manga): ensure recent reads are displayed correctly",
+      "Reverse the order of read galleries before slicing to ensure the most recently read manga are displayed when a limit is applied."
+    ]
+  },
+  "9.4.0": {
+    "date": "2025-07-25",
+    "changes": [
+      "feat(read-manga): add configurable limit for read manga display",
+      "Add slider in settings to control maximum number of manga displayed on Read Manga page. Defaults to 100 with range from 10-500 to balance performance and usability."
+    ]
+  },
+  "9.3.1": {
+    "date": "2025-07-18",
+    "changes": [
+      "feat(tooltips): add toggle for gallery caption tooltips and improve tooltip handling",
+      "Add new setting to enable/disable gallery caption tooltips",
+      "Make tooltip display conditional on setting value",
+      "Remove redundant bookmark hover tooltip CSS",
+      "Update tooltip-related functions to respect setting"
+    ]
+  },
+  "9.3.0": {
+    "date": "2025-07-14",
+    "changes": [
+      "feat(read-manga): add sorting functionality and enhance UI styling",
+      "Implement gallery sorting by recent/oldest read and ID order",
+      "Redesign read manga page with modern gradients and animations",
+      "Improve mobile responsiveness and control elements"
+    ]
+  },
+  "9.2.0": {
+    "date": "2025-07-14",
+    "changes": [
+      "feat(mark-as-read): enhance justRead processing and caching",
+      "Add checkAndApplyJustRead method to parse gallery objects from localStorage",
+      "Update cacheGalleryData to accept optional title and coverImageUrl parameters",
+      "Implement enhanced gallery data caching with metadata support"
+    ]
+  },
+  "9.1.1": {
+    "date": "2025-07-14",
+    "changes": [
+      "feat: Added justRead processing - now correctly parses gallery objects from localStorage, including title and cover image, and caches them for the Read Manga page. This feature works in collaboration with the `nhentaimangaloader` script."
+    ]
+  },
+  "9.1.0": {
+    "date": "2025-07-13",
+    "changes": [
+      "feat: adjust element positions based on settings and UI state",
+      "- Update mark-as-read button position dynamically based on page numbers and alt version button visibility",
+      "- Add interval checks to adjust tag warning badges when alt version button is present"
+    ]
+  },
+  "9.0.1": {
+    "date": "2025-07-12",
+    "changes": [
+      "fix: update version to 9.0.1 and remove hover effect",
+      "fix: Remove gallery hover effect that was causing captions to appear under galleries"
+    ]
+  },
+  "9.0.0": {
+    "date": "2025-07-11",
+    "changes": [
+      "🆕 MAJOR: Mark as Read System - Complete reading tracking system with visual feedback",
+      "📖 NEW: Read Manga Page - Dedicated page to view and manage all read manga",
+      "🔘 NEW: Mark as Read Buttons - One-click buttons on gallery thumbnails to mark/unmark as read",
+      "⚡ NEW: Auto-Mark on Last Page - Automatically marks galleries as read when reaching the final page",
+      "🎨 NEW: Enhanced Opacity System - Configurable fade levels for read and non-English galleries",
+      "📱 NEW: Mobile-Responsive Read Manga Page - Optimized grid layout for all device sizes",
+      "🗂️ NEW: Read Manga Management - Clear all, remove individual items, and sorting options",
+      "💾 NEW: Gallery Data Caching - Automatic caching of cover images, titles, and metadata",
+      "🔄 NEW: Smart Cover Fetching - Auto-fetches cover images from first page for auto-marked galleries",
+      "🎯 NEW: Visual Read Indicators - Clear visual feedback with READ badges and opacity changes",
+      "⚙️ NEW: Configurable Settings - Separate controls for mark-as-read system and read manga page",
+      "🔧 NEW: Enhanced Integration - Seamless integration with existing bookmark and sync systems",
+      "📊 NEW: Read Statistics - Track and display total count of read manga",
+      "🎨 IMPROVEMENT: Enhanced UI/UX - Modern styling with smooth animations and transitions",
+      "🔒 IMPROVEMENT: Data Persistence - Reliable storage and retrieval of read manga data",
+      "📱 IMPROVEMENT: Cross-Device Compatibility - Works seamlessly across desktop and mobile",
+      "⚡ PERFORMANCE: Optimized Rendering - Efficient gallery processing and display",
+      "🛡️ STABILITY: Error Handling - Robust error handling and fallback mechanisms"
+    ]
+  },
+  "8.1.4.1": {
+    "date": "2025-07-08",
+    "changes": [
+      "fix: English filter now accepts both 'English' and 'language:\"english\"' for backward compatibility"
+    ]
+  },
+  "8.1.4": {
+    "date": "2025-07-08",
+    "changes": [
+      "feat: Updated English Only button to use language:\"english\" for accuracy",
+      "feat: Updated tag search to use tag:\"tagName\" format"
+    ]
+  },
+  "8.1.3": {
+    "date": "2025-06-30",
+    "changes": [
+      "feat(changelog): Updated changelog URL to GitHub raw content"
+    ]
+  },
+  "8.1.2": {
+    "date": "2025-06-30",
+    "changes": [
+      "feat(sync): Added new keys to syncableKeys for comprehensive data synchronization"
+    ]
+  },
+  "8.1.1": {
+    "date": "2025-06-30",
+    "changes": [
+      "✨ NEW: Mobile UI - UUID input and buttons are now responsive on mobile devices"
+    ]
+  },
+  "8.1.0": {
+    "date": "2025-06-30",
+    "changes": [
+      "feat(sync): add auto-sync manager with manual trigger and status display",
+      "Implement AutoSyncManager class for scheduled data synchronization",
+      "Add manual sync trigger button and status display in UI",
+      "Include data change detection for immediate sync",
+      "Support exponential backoff retry on errors"
+    ]
+  },
+  "8.0.0": {
+    "date": "2025-06-29",
+    "changes": [
+      "🆕 NEW: Online Data Sync - Sync your bookmarks, favorites, and settings across devices",
+      "🔒 NEW: Public Sync - Use predefined JSONStorage.net API with standard security",
+      "🔐 NEW: Private Sync - Use your own JSONStorage.net credentials for enhanced security",
+      "🆔 NEW: UUID System - Unique 5-character identifier for each user's data",
+      "✏️ NEW: UUID Edit - Manually edit UUID to recover accidentally regenerated ones",
+      "🔄 NEW: UUID Regeneration - Generate new UUID when needed",
+      "👥 NEW: Multi-User Support - Multiple users can store data in same cloud storage",
+      "🔍 NEW: Browse Users - View all available UUIDs in private storage",
+      "💾 NEW: Auto-Save Credentials - Private storage credentials saved automatically",
+      "🔧 FIX: UUID editing now properly updates Tampermonkey storage",
+      "🎨 FIX: Private sync credentials hidden when disabled",
+      "📊 NEW: Version Tracking - Each sync includes userscript version information",
+      "🛡️ NEW: Data Protection - No data overwriting between different users",
+      "⚡ NEW: Instant UUID Updates - UUID changes take effect immediately",
+      "🎯 NEW: Smart Data Merging - Preserves all users' data when uploading",
+      "📱 NEW: Cross-Device Sync - Access your data from any device",
+      "🔐 NEW: Enhanced Security - Private sync for sensitive data storage"
+    ]
+  },
+  "7.12.0": {
+    "date": "2025-06-15",
+    "changes": [
+      "feat(changelog): implement automatic changelog popup on version update",
+      "Store last seen script version in GM storage and compare on load.",
+      "Fetch changelog data from JSON and display updates when a new version is detected.",
+      "Enhance user experience with quick, non-intrusive update popups."
+    ]
+  },
+  "7.11.0": {
+    "date": "2025-05-25",
+    "changes": [
+      "feat(bookmarks): add flip button to toggle between related and bookmarked manga",
+      "Add a new setting to enable a flip button that allows users to toggle between the original related manga and their bookmarked content.",
+      "The button is only visible when 'Replace Related Manga with Bookmarks' is enabled."
+    ]
+  }
+}
